@@ -42,15 +42,17 @@ from lightgbm import plot_metric
 ```
 ## Select Feature From Importance
 ```python
-from sklearn.feature_selection import SelectFromModel
 from lightgbm import LGBMClassifier
 
-lgbc=LGBMClassifier(n_estimators=500, learning_rate=0.05, num_leaves=32, colsample_bytree=0.2,
+model=LGBMClassifier(n_estimators=500, learning_rate=0.05, num_leaves=32, colsample_bytree=0.2,
             reg_alpha=3, reg_lambda=1, min_split_gain=0.01, min_child_weight=40)
 
-embeded_lgb_selector = SelectFromModel(lgbc, threshold='1.25*median')
-embeded_lgb_selector.fit(X, y)
-embeded_lgb_support = embeded_lgb_selector.get_support()
-embeded_lgb_feature = X.loc[:,embeded_lgb_support].columns.tolist()
-print(str(len(embeded_lgb_feature)), 'selected features')
+# Feature Selection
+from sklearn.feature_selection import SelectFromModel
+featureSelector = SelectFromModel(model, threshold='1.25*median')
+featureSelector.fit(X_train, y_train)
+featureSelectorSupport = featureSelector.get_support()
+selectedColumns = X_train.loc[:,featureSelectorSupport].columns.tolist() # boolean each columns
+X_train = X_train[selectedColumns]
+X_test = X_test[selectedColumns]
 ```
