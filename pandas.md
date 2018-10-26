@@ -17,4 +17,7 @@ targets = list(df.filter(like='winPlacePerc').columns)
 ```python
 data['matchType'] = data['matchType'].astype('category')
 ```
-
+# submit
+```python
+df.to_csv('submission.csv', index=False)
+```
