@@ -1,3 +1,12 @@
+# read data
+## csv
+```python
+pd.read_csv('../input/train.csv')
+```
+## tsv
+```python
+pd.read_table('../input/train.tsv')
+```
 # column
 ## select by dtype
 ```python
