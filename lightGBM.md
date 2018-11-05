@@ -17,7 +17,7 @@ model.fit(X_train, y_train, eval_set=(X_test, y_test), eval_metric='mse',
         verbose=True, 
         early_stopping_rounds=10
        )
-y_pred = model.predict(X_test)
+y_pred = model.predict(X_test, num_iteration=best_iteration_)
 ```
 # Parameters
 ## Instance
