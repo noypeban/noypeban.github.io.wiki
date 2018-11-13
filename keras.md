@@ -3,7 +3,6 @@
 import tensorflow as tf
 from tensorflow import keras
 from tensorflow.keras.layers import *
-from keras.wrappers.scikit_learn import KerasRegressor
 
 model = keras.Sequential([
     InputLayer(input_shape=(X.shape[1],)),
